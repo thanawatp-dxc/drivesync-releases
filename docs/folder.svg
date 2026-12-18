@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510">
+<defs>
+<linearGradient id="back" x2=".4" y2="1"><stop stop-color="#ffcf50"/><stop offset="1" stop-color="#f38208"/></linearGradient>
+<linearGradient id="front" x2=".3" y2="1"><stop stop-color="#fff19c"/><stop offset=".4" stop-color="#ffda4d"/><stop offset="1" stop-color="#ffac17"/></linearGradient>
+<linearGradient id="blue" x2=".4" y2="1"><stop stop-color="#54bcff"/><stop offset="1" stop-color="#125be9"/></linearGradient>
+<filter id="s" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="2" dy="14" stdDeviation="13" flood-color="#184988" flood-opacity=".24"/></filter>
+<filter id="b"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<ellipse cx="298" cy="466" rx="135" ry="12" fill="#205883" opacity=".2" filter="url(#b)"/>
+<ellipse cx="291" cy="261" rx="272" ry="98" transform="rotate(-23 291 261)" stroke="white" stroke-width="3" stroke-dasharray="7 9" fill="none"/>
+<g filter="url(#s)" transform="rotate(-9 280 265)">
+<path fill="url(#back)" stroke="#ffb32c" stroke-width="4" d="M112 364V140q0-29 29-29h86q13 0 24 13l24 28h150q26 0 26 26v186q0 30-30 30H142q-30 0-30-30"/>
+<rect x="166" y="132" width="243" height="195" rx="16" fill="#b7d8ff" transform="rotate(7 280 230)"/>
+<g transform="rotate(-5 280 230)"><rect x="150" y="151" width="240" height="180" rx="14" fill="white"/><path d="M177 179h96m-96 20h158" stroke="#dbe6f8" stroke-width="9" stroke-linecap="round"/></g>
+<path fill="#ed9412" d="M114 371 95 237Q92 211 122 211H450Q481 211 476 240L452 374Q448 401 420 401H149Q118 401 114 371"/>
+<path fill="url(#front)" stroke="#ffe791" stroke-width="3" d="M114 362 95 231Q92 205 122 205H450Q481 205 476 234L452 366Q448 393 420 393H149Q118 393 114 362"/>
+<path fill="white" d="M245 331a31 31 0 0 1-1-62 44 44 0 0 1 85 8 27 27 0 0 1 2 54Z"/>
+</g>
+<g filter="url(#s)" transform="translate(435 353)"><circle r="74" fill="#154ed2"/><circle cy="-5" r="72" fill="url(#blue)" stroke="#82d1ff" stroke-width="3"/><g fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path id="a" d="M-39-12A40 40 0 0 1 32-29L36-22M36-43v21H15"/><use href="#a" transform="rotate(180 0 -5)"/></g></g>
+<g fill="white"><path id="star" d="M0-22Q2-2 19 0Q2 2 0 22Q-2 2-19 0Q-2-2 0-22" transform="translate(0 0)"/><use href="#star" x="458" y="83"/><use href="#star" x="88" y="394"/><use href="#star" x="72" y="162"/></g>
+<circle cx="534" cy="193" r="10" fill="#2677fb"/><circle cx="62" cy="310" r="8" fill="#ffb21c"/>
+</svg>
