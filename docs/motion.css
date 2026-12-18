@@ -1,0 +1,60 @@
+article{position:relative;isolation:isolate;overflow:clip;background:#e4f4ff}
+.scenery{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.art{width:103%;perspective:950px;position:relative}
+.art svg{display:block;width:100%;overflow:visible}
+.motion{position:absolute;right:18px;bottom:16px;background:#ffffffde;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;padding:0;box-shadow:0 3px 15px #0d518623;color:#174981}
+.motion::before{content:'';width:4px;height:13px;border-inline:3px solid}
+.paused .motion::before{border:7px solid transparent;border-left:11px solid;width:0;height:0;transform:translateX(5px)}
+.paused article *{animation-play-state:paused!important}
+@media(max-width:850px){.art{width:min(95%,430px);margin:auto}.scenery{width:170%;left:-41%}}
+@media(prefers-reduced-motion:reduce){.motion{display:none}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+@keyframes arrive{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+@keyframes launch{from{opacity:0;transform:translateY(90px) rotate(-14deg) scale(.64)}72%{transform:translateY(-9px) rotate(2deg) scale(1.03)}}
+@keyframes bob{50%{transform:translateY(-17px) rotate(2deg)}}
+@keyframes drift{to{translate:-50px 6px}}
+@keyframes spin{0%,18%{transform:rotate(0)}68%,100%{transform:rotate(180deg)}}
+@keyframes glint{50%{scale:.46;opacity:.35;rotate:60deg}}
+@keyframes ripple{0%{r:66px;opacity:.65}75%,100%{r:112px;opacity:0}}
+@keyframes dash{to{stroke-dashoffset:-160}}
+@keyframes tint{to{background-position:200% center}}
+@keyframes flight{0%{transform:translate(20px,340px) rotate(-30deg) scale(.3);opacity:0}14%{opacity:1}35%{transform:translate(63px,89px) rotate(-15deg)}65%{transform:translate(212px,22px) rotate(12deg);opacity:1}90%,100%{transform:translate(289px,210px) scale(.55);opacity:0}}
+@keyframes flare{0%,58%{left:-80%}92%,100%{left:135%}}
+@keyframes zoom{from{opacity:0;transform:translateY(30px) scale(.88)}}
+@keyframes dim{from{opacity:0}}
+main>div:first-child>*{animation:arrive .82s var(--ease) backwards;display:block}
+main>div:first-child .tag{display:inline-flex}
+main>div:first-child .buttons{display:flex}
+main h1{animation-delay:.09s!important}main p{animation-delay:.18s!important}main .buttons{animation-delay:.26s!important}main small{animation-delay:.32s!important}
+h1 strong{background:linear-gradient(110deg,#145ae8 15%,#009dcc 36%,#5248ea 49%,#145ae8 70%);background-size:200% auto;background-clip:text;color:transparent;animation:tint 8s linear infinite}
+.art{animation:launch 1.2s var(--ease) backwards}
+.art svg{transition:transform .55s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.floating,.orbit,.spark,.rotor,.sun{transform-box:fill-box;transform-origin:center}
+.floating{animation:bob 5s ease-in-out infinite}
+.rotor{animation:spin 4s var(--ease) infinite}
+.halo{animation:ripple 4s ease-out infinite}
+.orbit{animation:dash 8s linear infinite}
+.spark{animation:glint 3s ease-in-out infinite}
+.spark:nth-child(2){animation-delay:-1s}
+.clouds{animation:drift 14s ease-in-out infinite alternate}
+.parcel{opacity:0;animation:flight 7s ease-in-out infinite}
+.parcel.second{animation-delay:-3.5s}
+.buttons a:first-child{position:relative;overflow:hidden}
+.buttons a:first-child:after{content:'';position:absolute;width:45%;height:180%;transform:skew(-22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:flare 5.5s infinite;pointer-events:none}
+.buttons a,button,nav a,.icon,#shot img{transition:transform .4s var(--ease),box-shadow .4s,color .3s,background-color .3s}
+.buttons a:hover{transform:translateY(-4px);box-shadow:0 12px 26px #1459d335}
+.grid>div:hover .icon{transform:rotate(-9deg) scale(1.14)}
+nav a:hover,.choices button:hover{transform:translateY(-2px)}
+#shot:hover img{transform:scale(1.015)}
+dialog[open]{animation:zoom .4s var(--ease)}
+dialog[open]::backdrop{animation:dim .35s;backdrop-filter:blur(6px)}
+details[open] p{animation:arrive .4s var(--ease)}
+}
+.paused article main>div:first-child>*,.paused .art{animation:none!important}
+.paused .buttons a:first-child:after{display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes burst{from{opacity:0;transform:translate(435px,348px) scale(.4)}15%{opacity:1}55%,100%{opacity:0;transform:translate(435px,348px) scale(1.45)}}
+.burst{animation:burst 4s .8s ease-out infinite}
+}
